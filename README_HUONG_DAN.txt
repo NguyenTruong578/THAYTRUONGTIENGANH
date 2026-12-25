@@ -1,31 +1,35 @@
-TT ENGLISH – MR.TRUONG | GOI CHUAN BI DEPLOY CLOUDFLARE PAGES
+TT ENGLISH – MR.TRUONG | BẢN NÂNG CẤP V13 – AUDIO + HÌNH MINH HỌA
 
-Ten du an de xuat: thaytruongtienganh
-Dia chi du kien: https://thaytruongtienganh.pages.dev
-Luu y: Dia chi chi duoc tao neu ten du an con trong va deploy thanh cong. Goi nay chua duoc dang len Internet.
+GÓI NÀY GỒM
+- index.html: ứng dụng TT ENGLISH.
+- _headers: giữ lại cấu hình header cũ.
+- wrangler.jsonc: cấu hình Workers Static Assets để GitHub Builds có thể triển khai tự động đúng Worker `thaytruongtienganh`.
+- .assetsignore: tránh công khai các tệp hướng dẫn/cấu hình như nội dung website.
+- assets/*.webp và assets/*.svg: 90 tranh minh họa dạng ảnh/vector cho các chủ điểm và từ vựng phổ biến.
+- assets/audio/*.mp3: 170 tệp nghe tiếng Anh dùng trực tiếp, không phụ thuộc giọng đọc của trình duyệt.
 
-CAC BUOC DANG WEB LAN DAU (CACH DRAG-AND-DROP)
-1. Mo Cốc Cốc, vao https://dash.cloudflare.com/sign-up va tao tai khoan.
-2. Xac minh email, dang nhap Cloudflare.
-3. Mo Workers & Pages.
-4. Chon Create application / Get started, sau do chon Pages (neu duoc hoi).
-5. Chon Drag and drop your files.
-6. Dat Project name: thaytruongtienganh. Neu Cloudflare bao ten da duoc dung, thu thaytruongtienganh-khao hoac thaytruongtienganh-english.
-7. Tai len file ZIP nay (hoac giai nen va keo ca thu muc co index.html va _headers vao vung upload).
-8. Chon Deploy site.
-9. Cho deploy xong, mo URL Cloudflare hien ra. Kiem tra trang dang nhap, khong dung duong dan file://.
-10. Trong Cốc Cốc bam hinh ngoi sao de luu trang; co the bam chuot phai vao tab va chon Ghim tab.
+CÁC SỬA ĐỔI V13
+1. Bổ sung nút chuyển nhanh Listening / Reading / Writing / Speaking trong bài kiểm tra trực tuyến. Khi bấm, ứng dụng tự chuyển đến câu đầu tiên của kỹ năng đó và cuộn đến phần câu hỏi.
+2. Listening ưu tiên phát MP3 được đóng gói sẵn trong website; nếu thiếu tệp thì thử dịch vụ âm thanh trực tuyến, cuối cùng mới dùng giọng đọc của trình duyệt. Có thông báo trạng thái phát.
+3. Bổ sung 90 tranh minh họa WebP/SVG cho các từ và chủ điểm phổ biến như apple, book, pencil, backpack, animals, school, friend, teacher, doctor, family, house, kitchen, computer, sports, transport, food, weather, nature, calendar, colours, celebrations, village, streets, actions, body parts, seasons, school subjects và các hoạt động.
+4. Ở câu không có tranh tương ứng, không còn hiển thị biểu tượng sách/loa giả làm tranh minh họa. Các lựa chọn có tranh phù hợp sẽ hiện ảnh ngay trong thẻ đáp án.
+5. Giữ lại dữ liệu và các chức năng khác của bản V12.
 
-QUAN TRONG – LUA CHON DEPLOY
-- Goi nay dung duoc voi Cloudflare Pages Direct Upload.
-- Cloudflare ghi ro: mot du an Direct Upload khong the chuyen truc tiep sang Git integration sau nay. Neu muon tu dong deploy moi khi cap nhat ma nguon, can tao du an Git-integrated rieng tu dau.
-- Vi vay: neu uu tien co link hoat dong som, dung goi ZIP nay. Neu uu tien tu dong cap nhat ve sau, dung deploy Git-integrated ngay tu dau va upload ma nguon vao GitHub truoc.
+CÁCH CẬP NHẬT DỰ ÁN GITHUB ĐANG DÙNG
+- Giải nén toàn bộ ZIP.
+- Tải lên GitHub cả index.html, _headers và thư mục assets (không chỉ tải index.html).
+- Commit changes.
+- Nếu dự án Cloudflare đang liên kết GitHub tự động, đợi deployment mới hoàn tất; nếu đang dùng Manual deploy, cần tải toàn bộ thư mục đã giải nén lên đúng quy trình deploy của Worker hiện tại.
+- Không xóa dự án cũ. Giữ ZIP V12 để dự phòng.
 
-GIOI HAN PHIEN BAN HIEN TAI
-- Day la ban V12 dong goi de dua len web, khong phai ban da chuyen sang co so du lieu may chu.
-- Du lieu localStorage hien tai van nam tren tung trinh duyet/thiet bi; giao bai va ket qua chua tu dong dong bo giua may giao vien va hoc sinh.
-- Khong nhap danh sach hoc sinh that len website cong khai truoc khi hoan thanh dang nhap, phan quyen va co so du lieu bao mat.
-- File nghe trong V12 van phu thuoc co che phat am thanh trinh duyet; goi nay khong them MP3 thu am rieng.
+KIỂM THỬ ĐÃ THỰC HIỆN TRƯỚC KHI ĐÓNG GÓI
+- Kiểm tra cú pháp JavaScript bằng Node.js: đạt.
+- Kiểm tra dữ liệu Listening: 1.210 câu Listening có 170 cụm từ audio khác nhau; đã đóng gói đủ 170 tệp MP3 tương ứng.
+- Kiểm tra đủ 90 tệp ảnh minh họa WebP/SVG và đường dẫn trong thư mục assets; ánh xạ hình cho 236/237 giá trị đáp án có nội dung (giá trị còn lại là lựa chọn tự đánh giá “Em đã nói được”, không phải từ vựng cần tranh).
+- Kiểm tra cú pháp và cấu trúc wrangler.jsonc; Worker name khớp `thaytruongtienganh`.
 
-DU PHONG
-Giu nguyen file ZIP goc va sao luu JSON du lieu tu ung dung truoc moi lan nang cap.
+LƯU Ý QUAN TRỌNG
+- Âm thanh MP3 trong gói được tạo bằng giọng tổng hợp tiếng Anh en-US ngoại tuyến, không phải bản thu âm giọng người bản ngữ.
+- Bộ ảnh hiện bao phủ 53 chủ điểm/từ vựng phổ biến, chưa phải thư viện ảnh chụp đầy đủ cho toàn bộ 60 Unit. Những từ chưa có tranh tương ứng sẽ không bị thay bằng biểu tượng sách; câu đó vẫn giữ phần chữ và đáp án rõ ràng. Cần tiếp tục bổ sung tranh theo từng Unit để đạt độ phủ toàn bộ chương trình.
+- Ứng dụng hiện vẫn lưu dữ liệu bằng localStorage trên từng trình duyệt; chưa đồng bộ kết quả/học sinh giữa nhiều thiết bị.
+- Không đưa dữ liệu học sinh thật lên kho GitHub công khai.
